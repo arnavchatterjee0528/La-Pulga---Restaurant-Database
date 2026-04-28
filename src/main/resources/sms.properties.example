@@ -1,0 +1,19 @@
+# Defaults for the repo. For real keys / ngrok URL, use either:
+#   - sms.local.properties (copy from sms.local.properties.example; gitignored), or
+#   - environment variables (see SmsService in code), or
+#   - edit this file on the server only (do not commit secrets).
+# India: commercial SMS usually requires DLT registration with your operator — see Twilio India docs.
+
+sms.enabled=true
+sms.autoAfterOrder=false
+
+sms.twilio.accountSid=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+sms.twilio.authToken=your_auth_token
+sms.twilio.from=+15551234567
+
+sms.defaultCountry=91
+
+# Must start with https:// (Twilio MediaUrl + receipt links). Include Tomcat context path. Use ngrok for local dev.
+sms.publicBaseUrl=https://your-domain.com/restaurant-management
+sms.mediaSharedSecret=change-me-to-a-long-random-string
+sms.mmsReceiptImage=true

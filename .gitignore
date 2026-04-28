@@ -1,0 +1,10 @@
+/target/
+/.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Local SMS / Twilio overrides (never commit secrets)
+src/main/resources/sms.local.properties
+src/main/resources/db.properties

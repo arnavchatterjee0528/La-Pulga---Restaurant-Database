@@ -1,0 +1,23 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<c:set var="uri" value="${pageContext.request.requestURI}" />
+<header>
+  <div class="nav">
+    <div class="brand">
+      <a href="${pageContext.request.contextPath}/index.html">
+        <img
+          src="${pageContext.request.contextPath}/images/La%20Pulga%20Restaurant%20Logo%20Transparent.png"
+          alt="La Pulga"
+          class="brand-logo"
+          loading="eager"
+          decoding="async" />
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link ${fn:contains(uri, '/index') || fn:endsWith(uri, '/restaurant-management/') ? 'active' : ''}" href="${pageContext.request.contextPath}/index.html"><span class="material-symbols-outlined nav-ico">home</span>Home</a>
+      <a class="nav-link ${fn:contains(uri, '/customers') ? 'active' : ''}" href="${pageContext.request.contextPath}/customers"><span class="material-symbols-outlined nav-ico">groups</span>Customers</a>
+      <a class="nav-link ${fn:contains(uri, '/menu') ? 'active' : ''}" href="${pageContext.request.contextPath}/menu"><span class="material-symbols-outlined nav-ico">restaurant_menu</span>Menu</a>
+      <a class="nav-link ${fn:contains(uri, '/orders') ? 'active' : ''}" href="${pageContext.request.contextPath}/orders"><span class="material-symbols-outlined nav-ico">receipt_long</span>Orders</a>
+    </nav>
+  </div>
+</header>

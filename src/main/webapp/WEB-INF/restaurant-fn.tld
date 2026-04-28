@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib xmlns="http://java.sun.com/xml/ns/javaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-jsptaglibrary_2_1.xsd"
+        version="2.1">
+  <description>Restaurant display helpers (IST, INR formatting)</description>
+  <display-name>restaurant-fn</display-name>
+  <tlib-version>1.1</tlib-version>
+  <short-name>rf</short-name>
+  <uri>http://restaurant.local/jsp/functions</uri>
+
+  <function>
+    <name>ist</name>
+    <function-class>com.restaurant.util.TimeDisplay</function-class>
+    <function-signature>java.lang.String formatIst(java.time.LocalDateTime)</function-signature>
+  </function>
+  <function>
+    <name>inr</name>
+    <function-class>com.restaurant.util.MoneyUtil</function-class>
+    <function-signature>java.lang.String formatInr(java.math.BigDecimal)</function-signature>
+  </function>
+  <function>
+    <name>inrPlain</name>
+    <function-class>com.restaurant.util.MoneyUtil</function-class>
+    <function-signature>java.lang.String plainInr(java.math.BigDecimal)</function-signature>
+  </function>
+  <function>
+    <name>menuItemImageUrl</name>
+    <function-class>com.restaurant.util.MenuImageUtil</function-class>
+    <function-signature>java.lang.String menuItemImageUrl(javax.servlet.jsp.PageContext, java.lang.String)</function-signature>
+  </function>
+</taglib>

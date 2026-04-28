@@ -1,0 +1,19 @@
+# Copy this file to sms.local.properties (same folder) — that file is gitignored.
+# Or set the equivalent environment variables (see SmsService.applyEnvironmentOverrides).
+
+# --- Twilio (from https://console.twilio.com ) ---
+sms.enabled=true
+sms.twilio.accountSid=
+sms.twilio.authToken=
+sms.twilio.from=
+sms.autoAfterOrder=false
+sms.defaultCountry=91
+
+# --- Receipt PNG link + Twilio MMS (must start with https:// — use ngrok or real host) ---
+# If sms.publicBaseUrl is empty, the "Text receipt" action still adds a download link when you open
+# the site over HTTPS (e.g. ngrok) and sms.mediaSharedSecret is set.
+# Or set explicitly: sms.publicBaseUrl=https://abc123.ngrok-free.app/restaurant-management
+sms.publicBaseUrl=
+sms.mediaSharedSecret=
+# Twilio fetches receipt-media over the internet; From number must support MMS.
+sms.mmsReceiptImage=false

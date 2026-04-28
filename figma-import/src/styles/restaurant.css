@@ -1,0 +1,186 @@
+/* Restaurant-themed decorative styles */
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #C17A4F, #D4A574);
+  border-radius: 6px;
+  border: 2px solid #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #B06940, #C17A4F);
+}
+
+/* Selection color */
+::selection {
+  background: #C17A4F;
+  color: #FFFFFF;
+}
+
+::-moz-selection {
+  background: #C17A4F;
+  color: #FFFFFF;
+}
+
+/* Subtle paper texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.02;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(44, 36, 22, 0.03) 2px,
+      rgba(44, 36, 22, 0.03) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(44, 36, 22, 0.03) 2px,
+      rgba(44, 36, 22, 0.03) 4px
+    );
+  z-index: 1;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Button hover effects */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Card shadows with warmth */
+.shadow-lg {
+  box-shadow:
+    0 10px 15px -3px rgba(193, 122, 79, 0.1),
+    0 4px 6px -2px rgba(193, 122, 79, 0.05);
+}
+
+.shadow-xl {
+  box-shadow:
+    0 20px 25px -5px rgba(193, 122, 79, 0.1),
+    0 10px 10px -5px rgba(193, 122, 79, 0.04);
+}
+
+/* Input focus glow */
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow:
+    0 0 0 3px rgba(193, 122, 79, 0.1),
+    0 1px 2px 0 rgba(193, 122, 79, 0.05);
+}
+
+/* Table row hover effect */
+tbody tr {
+  transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+  transform: translateX(4px);
+}
+
+/* Decorative divider */
+.decorative-divider {
+  position: relative;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.decorative-divider::before,
+.decorative-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 45%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(193, 122, 79, 0.3),
+    transparent
+  );
+}
+
+.decorative-divider::before {
+  left: 0;
+}
+
+.decorative-divider::after {
+  right: 0;
+}
+
+/* Subtle grain texture for cards */
+.card-texture {
+  position: relative;
+}
+
+.card-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.015;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  border-radius: inherit;
+}
